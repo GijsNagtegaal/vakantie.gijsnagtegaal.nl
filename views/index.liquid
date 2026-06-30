@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="/styles/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo-pill">✈️ PACKR</div>
+            <h1>Genereer jouw paklijst.</h1>
+            <p>Selecteer je reisprofiel en wij doen de rest.</p>
+        </header>
+
+        <main>
+            <form id="checklist-form" class="glass-card">
+                <div class="form-grid">
+                    
+                    <div class="input-group">
+                        <label>Waar ga je naartoe?</label>
+                        <div class="custom-dropdown" id="dropdown-destination">
+                            <div class="dropdown-trigger">
+                                <span class="selected-text">Kies een land...</span>
+                                <svg class="chevron" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </div>
+                            <div class="dropdown-menu">
+                                <div class="dropdown-item" data-value="frankrijk">🇫🇷 Frankrijk</div>
+                                <div class="dropdown-item" data-value="spanje">🇪🇸 Spanje</div>
+                                <div class="dropdown-item" data-value="all">🌍 Andere bestemming</div>
+                            </div>
+                            <input type="hidden" id="destination" name="destination" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Accommodatie</label>
+                        <div class="custom-dropdown" id="dropdown-camping">
+                            <div class="dropdown-trigger">
+                                <span class="selected-text">Hoe overnacht je?</span>
+                                <svg class="chevron" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </div>
+                            <div class="dropdown-menu">
+                                <div class="dropdown-item" data-value="tent">⛺ Met de Tent</div>
+                                <div class="dropdown-item" data-value="hotel">🏨 Hotel of Huisje</div>
+                            </div>
+                            <input type="hidden" id="camping_type" name="camping_type" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Vervoersmiddel</label>
+                        <div class="custom-dropdown" id="dropdown-transport">
+                            <div class="dropdown-trigger">
+                                <span class="selected-text">Hoe reis je?</span>
+                                <svg class="chevron" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </div>
+                            <div class="dropdown-menu">
+                                <div class="dropdown-item" data-value="auto">🚗 Met de Auto</div>
+                                <div class="dropdown-item" data-value="trein">🚂 Met de Trein</div>
+                                <div class="dropdown-item" data-value="vliegtuig">✈️ Met het Vliegtuig</div>
+                            </div>
+                            <input type="hidden" id="transport" name="transport" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Reisgezelschap</label>
+                        <div class="custom-dropdown" id="dropdown-kinderen">
+                            <div class="dropdown-trigger">
+                                <span class="selected-text">Met of zonder kids?</span>
+                                <svg class="chevron" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </div>
+                            <div class="dropdown-menu">
+                                <div class="dropdown-item" data-value="nee">🧑 Alleen volwassenen</div>
+                                <div class="dropdown-item" data-value="ja">👶 Met kinderen</div>
+                            </div>
+                            <input type="hidden" id="kinderen" name="kinderen" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Weersverwachting</label>
+                        <div class="custom-dropdown" id="dropdown-weer">
+                            <div class="dropdown-trigger">
+                                <span class="selected-text">Kies weertype...</span>
+                                <svg class="chevron" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </div>
+                            <div class="dropdown-menu">
+                                <div class="dropdown-item" data-value="all">⛅ Wisselvallig / Normaal</div>
+                                <div class="dropdown-item" data-value="zonnig">☀️ Zeer zonnig & Heet</div>
+                                <div class="dropdown-item" data-value="regen">🌧️ Veel Regen / Koud</div>
+                            </div>
+                            <input type="hidden" id="weer" name="weer" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Strand of Zwembad?</label>
+                        <div class="custom-dropdown" id="dropdown-strand">
+                            <div class="dropdown-trigger">
+                                <span class="selected-text">Plannen om te zwemmen?</span>
+                                <svg class="chevron" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </div>
+                            <div class="dropdown-menu">
+                                <div class="dropdown-item" data-value="ja">🏖️ Ja, zwemmen/strand</div>
+                                <div class="dropdown-item" data-value="nee">🚫 Nee, niet nodig</div>
+                            </div>
+                            <input type="hidden" id="strand" name="strand" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Aantal dagen</label>
+                        <div class="number-input-wrapper">
+                            <input type="number" id="days" name="days" min="1" max="99" value="14" required>
+                            <span class="days-label">Dagen</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group hidden" id="laundry-group">
+                        <label>Je gaat lang weg! Doe je de was?</label>
+                        <div class="custom-dropdown" id="dropdown-laundry">
+                            <div class="dropdown-trigger">
+                                <span class="selected-text">Kies een optie...</span>
+                                <svg class="chevron" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </div>
+                            <div class="dropdown-menu">
+                                <div class="dropdown-item" data-value="ja">🧼 Ja, ik was daar (bagage limiet)</div>
+                                <div class="dropdown-item" data-value="nee">🧳 Nee, voor elke dag schone kleding</div>
+                            </div>
+                            <input type="hidden" id="laundry" name="laundry" value="nee">
+                        </div>
+                    </div>
+
+                </div>
+
+                <button type="submit" id="submit-btn" class="primary-btn">
+                    <span>Lijst Genereren</span>
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+            </form>
+
+            <div id="results" class="hidden">
+                <div class="dashboard-header">
+                    <div class="progress-ring-container">
+                        <svg class="progress-ring" width="60" height="60">
+                            <circle class="progress-ring-circle-bg" stroke="#f1f5f9" stroke-width="4" fill="transparent" r="26" cx="30" cy="30"/>
+                            <circle class="progress-ring-circle" id="progress-circle" stroke="#000" stroke-width="4" fill="transparent" r="26" cx="30" cy="30"/>
+                        </svg>
+                        <span id="progress-percentage">0%</span>
+                    </div>
+                    <div class="dashboard-text">
+                        <h2>Jouw Paklijst</h2>
+                        <p id="progress-text">0/0 items afgevinkt</p>
+                    </div>
+                    <button id="print-btn" class="icon-btn tooltip" data-tooltip="Printen">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                    </button>
+                </div>
+                
+                <div id="checklist-container"></div>
+
+                <div class="custom-add-section">
+                    <form id="custom-add-form">
+                        <input type="text" id="custom-item-name" placeholder="Voeg een eigen item toe..." autocomplete="off">
+                        <button type="submit" class="add-btn">
+                            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/scripts/script.js"></script>
+</body>
+</html>
